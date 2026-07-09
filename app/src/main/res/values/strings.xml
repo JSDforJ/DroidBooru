@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">DroidBooru</string>
+    <string name="home">Home</string>
+    <string name="browse">Browse</string>
+    <string name="image">Image</string>
+    <string name="account">Account</string>
+</resources>
