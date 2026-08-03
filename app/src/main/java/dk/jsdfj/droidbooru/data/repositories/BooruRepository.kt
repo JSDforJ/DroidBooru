@@ -9,8 +9,8 @@ class BooruRepository(
         return booruDataSource.getPosts(1, null, null, null, null)?.count ?: 0
     }
 
-    suspend fun searchPosts(limit: Int = 100, page: Int = 0, tags: String = ""): Posts {
-        return booruDataSource.getPosts(limit, page, tags, null, null)!!
+    suspend fun searchPosts(limit: Int = 100, page: Int = 0, tags: String = ""): Posts? {
+        return booruDataSource.getPosts(limit, page, tags, null, null)
     }
 }
 
