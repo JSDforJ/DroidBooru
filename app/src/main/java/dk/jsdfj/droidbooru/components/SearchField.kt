@@ -25,6 +25,8 @@ import dk.jsdfj.droidbooru.pages.SettingsViewModel
 fun SearchField(viewModel: BrowsePageViewModel, settingsViewModel: SettingsViewModel, onSearch: () -> Unit, modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val defaultSearch by settingsViewModel.defaultSearch.collectAsStateWithLifecycle()
 
+    if (!viewModel.hasChanged) viewModel.searchText = defaultSearch
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceAround,

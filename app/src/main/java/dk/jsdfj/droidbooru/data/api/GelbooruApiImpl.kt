@@ -8,6 +8,7 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.android.AndroidClientEngine
 import io.ktor.client.engine.android.AndroidEngineConfig
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import kotlinx.coroutines.flow.first
 
 class GelbooruApiImpl(settingsViewModel: SettingsViewModel) : BooruApi(settingsViewModel) {
@@ -22,11 +23,11 @@ class GelbooruApiImpl(settingsViewModel: SettingsViewModel) : BooruApi(settingsV
     ): String? {
         val response = client.get(GelbooruApiEndpoints.POSTS.getURL(settingsViewModel.website.value, settingsViewModel.userPreferencesRepository.apiKeyFlow().first())) {
             url {
-                if (limit != null) parameters.append("limit", limit.toString())
-                if (pid != null) parameters.append("pid", pid.toString())
-                if (tags != null) parameters.append("tags", tags)
-                if (cid != null) parameters.append("cid", cid.toString())
-                if (id != null) parameters.append("id", id.toString())
+                if (limit != null) parameter("limit", limit.toString())
+                if (pid != null) parameter("pid", pid.toString())
+                if (tags != null) parameter("tags", tags)
+                if (cid != null) parameter("cid", cid.toString())
+                if (id != null) parameter("id", id.toString())
             }
         }
         if (response.status.value in 200..299) {
