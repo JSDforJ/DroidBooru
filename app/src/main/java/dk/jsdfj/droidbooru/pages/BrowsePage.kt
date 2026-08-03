@@ -22,7 +22,7 @@ class BrowsePageViewModel(
 ) : ViewModel() {
     var searchText by mutableStateOf("")
 
-    var hasChanged = false
+    var hasChanged by mutableStateOf(false)
 
     var currentSearchText by mutableStateOf(searchText)
 
